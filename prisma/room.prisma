@@ -1,0 +1,24 @@
+model Room {
+  id           Int       @id @default(autoincrement())
+  number       String    @unique // e.g., "101", "202A"
+  type         RoomType
+  pricePerNight Float
+  description  String?
+  maxOccupancy Int
+  isAvailable  Boolean   @default(true) // For manual control by admin
+  bookings     Booking[]
+  amenities    String[]  // e.g., ["WiFi", "TV", "Air Conditioning"]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("rooms")
+}
+
+enum RoomType {
+  STANDARD
+  DELUXE
+  SUITE
+  HONEYMOON_SUITE
+  STUDIO
+  FAMILY
+}

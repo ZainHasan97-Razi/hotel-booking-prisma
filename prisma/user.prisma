@@ -1,0 +1,18 @@
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String   // Remember to hash passwords!
+  name      String?
+  role      Role     @default(USER) // USER or ADMIN
+  bookings  Booking[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+// Enums for better type safety
+enum Role {
+  USER
+  ADMIN
+}
